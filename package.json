@@ -1,0 +1,16 @@
+{
+  "name": "node-devops-project",
+  "version": "1.0.0",
+  "description": "Node.js application with MongoDB and Redis",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0",
+    "redis": "^4.6.10",
+    "morgan": "^1.10.0"
+  }
+}
