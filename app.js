@@ -1,14 +1,9 @@
 import express from 'express'
 import mongoose from 'mongoose'
 import { createClient } from 'redis'
-// import morgan from 'morgan'
 
 const app = express();
 const port = process.env.PORT || 8090;
-
-
-// app.use(morgan('combined'));
-
 
 const mongoUri = process.env.MONGO_URI;
 const redisHost = process.env.REDIS_HOST;
@@ -39,7 +34,25 @@ setupServices();
 
 
 app.get('/', (req, res) => {
-  res.json({ message: 'The application is running successfully!', message1: 'Server is Dockerized...' });
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Node DevOps App</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <style>
+        .text-blue { color: #2563eb; }
+        .text-green { color: #16a34a; }
+      </style>
+    </head>
+    <body>
+      <h1 class="text-3xl font-bold text-blue-600 m-5 text-blue">Welcome to the Dockerized Node.js App</h1>
+      <p class="text-2xl text-green-600 m-5 text-green">The application is running successfully and the server is Dockerized.</p>
+    </body>
+    </html>
+  `);
 });
 
 app.get('/health', async (req, res) => {
